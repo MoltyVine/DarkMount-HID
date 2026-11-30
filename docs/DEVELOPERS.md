@@ -185,18 +185,18 @@ The keyboard stores these bytes unchanged, but its font cannot draw all of them
 
 The view shows a progress bar. No elapsed or total time was visible as text.
 
-With a client type `02` session, **the dock did not advance the bar by itself**.
-After a single update it stayed still; with an update every second it moved. So
-while playing, send `SetPlaybackInfo` once a second, and also immediately on every
-track change, play/pause change and seek. Resending the same strings every second
-did not disturb title scrolling. No `KeepAlive` is needed while you do this.
+**The dock does not advance the bar by itself.** With client type `01` or `02`, it
+stayed still after a single update. A second update made it jump once and stop.
+With an update every second it moved. So while playing, send `SetPlaybackInfo`
+once a second, and also immediately on every track change, play/pause change and
+seek. Resending the same strings every second did not disturb title scrolling. No
+`KeepAlive` is needed while you do this.
 
-IO Center behaves differently. Its bar was seen moving smoothly, yet a 70 s
-capture of its traffic held only four `SetPlaybackInfo` requests, the last two a
-minute apart. It opens its session with client type `01`, which may be what lets
-the dock count by itself; OnyxIO uses type `01` and reports that the dock does.
-That explanation is **untested here**. `GetPlaybackInfo` returned the last value
-set under both client types.
+IO Center does not send every second. In a logged run its updates were as much as
+60 s apart, and its bar was seen standing still. In an earlier run without logging
+the bar was seen moving smoothly, which is unexplained. OnyxIO reports that the
+dock counts on by itself; that was not reproduced here. `GetPlaybackInfo` returned
+the last value set under both client types.
 
 Both fields hold at most 65535 seconds. Clamp longer values.
 

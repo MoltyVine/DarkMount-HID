@@ -45,7 +45,7 @@ a read command exists, returned the same data.
 ## Watched on screen
 
 Same day, with a person watching the dock. The standalone sender used client
-type 2.
+type 2 unless noted.
 
 | Check | Result |
 | --- | --- |
@@ -54,7 +54,10 @@ type 2.
 | Fields shown | title and artist, not album |
 | Progress after a single update | bar did not move |
 | Progress with an update every second | bar moved |
-| Progress under IO Center | bar moved smoothly |
+| Progress after a single update, client type 1 | bar did not move |
+| Progress after two updates 10 s apart, client type 1 | jumped once, then still |
+| Progress under IO Center, without logging | bar moved smoothly |
+| Progress under IO Center, while logging | bar stood still |
 | Long title, with and without repeated updates | scrolled |
 | Accented Latin | drawn |
 | Cyrillic, Greek, Japanese, Korean, emoji samples | not drawn |
@@ -73,9 +76,15 @@ About 70 s with music playing. IO Center opened its session with client type 1
 position 3; position 63 about 5 s later; position 123 a minute after that. The
 smooth bar under IO Center was watched in a separate run, without logging.
 
+## IO Center traffic, watched capture
+
+With music playing, IO Center sent position 3 of a 205 s track, then nothing until
+position 63 exactly a minute later. The person watching during this run reported
+that the bar stood still.
+
 ## Not verified
 
-- Whether a client type 1 session makes the dock advance the bar by itself.
+- Why the bar once appeared to move smoothly under IO Center.
 - Whether text and cover appear if IO Center has not run since power-on.
 - Behaviour when the position reaches the duration.
 - Whether updates can switch to the media view from the dock menu.

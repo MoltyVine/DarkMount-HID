@@ -39,7 +39,8 @@ The text here is newly written. No source code from these projects is included.
   `02`.
 - A playback record of 368 bytes did not work, so capping each string at 120
   bytes, as OnyxIO's code does, is not enough when all three are long.
-- OnyxIO reports that the dock advances the position by itself. With client type
-  2 it did not; OnyxIO uses client type 1, which was not tested on screen here.
+- OnyxIO reports that the dock advances the position by itself. That was not
+  reproduced here: it did not with client type 1 or 2, or in a logged and watched
+  IO Center run.
 
 Manufacturer names identify compatibility and do not imply endorsement.
